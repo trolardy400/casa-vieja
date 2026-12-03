@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Defense - The Old House</title>
+    <style>
+        /* === BASE VIEWPORT (16:9 FIXED STAGE) === */
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #1a1a1a; }
+        .deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #E9E5DB; }
+        .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; visibility: hidden; opacity: 0; padding: 80px; box-sizing: border-box; transition: opacity 0.6s; }
+        .slide.active { visibility: visible; opacity: 1; z-index: 1; }
+
+        /* === IMAGEN DE FONDO === */
+        .bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: brightness(0.35); }
+        .content-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+
+        /* === LARGE TYPOGRAPHY (READABLE) === */
+        :root { --ink: #1B2566; --sun: #F1EE2E; --white: #ffffff; }
+        h1 { font-family: 'Instrument Serif', serif; font-size: 130px; color: var(--white); line-height: 0.9; margin-bottom: 20px; text-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+        h2 { font-family: 'Instrument Serif', serif; font-size: 85px; color: var(--white); line-height: 1.1; margin-bottom: 30px; text-shadow: 0 3px 8px rgba(0,0,0,0.6); }
+        p { font-family: 'Archivo', sans-serif; font-size: 38px; color: var(--white); line-height: 1.4; max-width: 1100px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+
+        /* === PREZI-LIKE ANIMATIONS === */
+        .reveal { transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1), opacity 1s; opacity: 0; transform: translateY(40px); }
+        .active .reveal { opacity: 1; transform: translateY(0); }
+        .active .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .active .reveal:nth-child(3) { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="deck-stage" id="stage">
+        
+        <!-- SLIDE 1: TITLE -->
+        <section class="slide active">
+            <img src="assets/slide1.jpg" class="bg-img" alt="Facade of The Old House">
+            <div class="content-wrap">
+                <h1 class="reveal">THE OLD HOUSE:<br>HISTORY & TRADITION</h1>
+                <p class="reveal">Valle de la Concepción, Tarija — 2026</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CONTEXT -->
+        <section class="slide">
+            <img src="assets/slide2.jpg" class="bg-img" alt="Valle de la Concepción landscape">
+            <div class="content-wrap">
+                <h2 class="reveal">Geographical Context</h2>
+                <p class="reveal">Located 25 km from the city of Tarija, in Uriondo. A region recognized for its vineyards and Chapaco cultural memory.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: OBJECTIVES -->
+        <section class="slide">
+            <img src="assets/slide3.jpg" class="bg-img" alt="Research objectives">
+            <div class="content-wrap">
+                <h2 class="reveal">Key Objectives</h2>
+                <p class="reveal">• Identify historical and cultural value.<br>• Describe architectural and cultural elements.<br>• Relate the place with vitivinicultural tradition.<br>• Record community testimonies.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: METHODOLOGY -->
+        <section class="slide">
+            <img src="assets/slide4.jpg" class="bg-img" alt="Field methodology">
+            <div class="content-wrap">
+                <h2 class="reveal">Methodological Framework</h2>
+                <p class="reveal">Qualitative approach based on direct observation, semi-structured interviews, and original audiovisual production by the team.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: STRUCTURE -->
+        <section class="slide">
+            <img src="assets/slide5.jpg" class="bg-img" alt="Documentary narrative structure">
+            <div class="content-wrap">
+                <h2 class="reveal">Documentary Structure</h2>
+                <p class="reveal">Ten scenes that cover the arrival at the site, presentation of the house, the wine tradition, interviews, and the final conclusion.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: FINDINGS - HISTORY -->
+        <section class="slide">
+            <img src="assets/slide1.jpg" class="bg-img" alt="Colonial history">
+            <div class="content-wrap">
+                <h2 class="reveal">Historical Findings</h2>
+                <p class="reveal">Built approximately 400 years ago during the colonial era, The Old House preserves material elements that narrate past generations.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: FINDINGS - VITIVINICULTURE -->
+        <section class="slide">
+            <img src="assets/slide2.jpg" class="bg-img" alt="Doña Vita wine production">
+            <div class="content-wrap">
+                <h2 class="reveal">Vitivinicultural Tradition</h2>
+                <p class="reveal">Since 1978, under the brand Doña Vita, artisanal wines are produced in honor of Victoria Quiroga de Lascano, keeping family tradition alive.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: CHALLENGES -->
+        <section class="slide">
+            <img src="assets/slide3.jpg" class="bg-img" alt="Production challenges">
+            <div class="content-wrap">
+                <h2 class="reveal">Challenges Overcome</h2>
+                <p class="reveal">Scarcity of written archives, lighting and climate conditions, and ambient noise were managed through direct observation and rescheduling of shoots.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: CONCLUSION -->
+        <section class="slide">
+            <img src="assets/slide4.jpg" class="bg-img" alt="Living heritage conclusion">
+            <div class="content-wrap">
+                <h2 class="reveal">Conclusion</h2>
+                <p class="reveal">The Old House is not just an old construction: it is living memory. Knowing our history is valuing who we are as a community.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: CLOSING -->
+        <section class="slide">
+            <img src="assets/slide5.jpg" class="bg-img" alt="Thank you">
+            <div class="content-wrap">
+                <h2 class="reveal">Thank you!</h2>
+                <p class="reveal">English YES Tarija Program — 2026</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const s = () => {
+            const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * f) / 2;
+            const y = (window.innerHeight - 1080 * f) / 2;
+            document.getElementById('stage').style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+        };
+        window.addEventListener('resize', s);
+        s();
+
+        let c = 0;
+        const slides = document.querySelectorAll('.slide');
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'ArrowRight' || e.key === ' ') && c < slides.length - 1) {
+                slides[c].classList.remove('active');
+                c++;
+                slides[c].classList.add('active');
+            }
+            if (e.key === 'ArrowLeft' && c > 0) {
+                slides[c].classList.remove('active');
+                c--;
+                slides[c].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
